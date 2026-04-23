@@ -65,8 +65,12 @@ except Exception:
     DisplayHelp()
     exit()
 
-if NumRows <= 0 or NumCols <= 0 or WinTarget <= 0:
-    print("Arguments must be greater than zero!")
+if NumRows <= 1 or NumCols <= 1 or WinTarget <= 1:
+    print("Arguments must be greater than one!")
+    exit()
+
+if WinTarget > max(NumCols, NumRows):
+    print("Winning Token Target to high for grid size")
     exit()
 
 # Initialize game grid
