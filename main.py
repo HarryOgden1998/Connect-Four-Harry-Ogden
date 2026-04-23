@@ -11,9 +11,16 @@ def DisplayHelp():
 
 #-------------------------------------------------------------------------------------
 
-def DisplayGrid(Grid):
+def DisplayGrid(Grid): 
     for Row in Grid:
-        print(Row)
+        for x in Row:
+            if x == 1:
+                print("R  ", end="")
+            elif x == 2:
+                print("Y  ", end="")
+            else:
+                print("O  ", end="")
+        print()
 
 #-------------------------------------------------------------------------------------
 
