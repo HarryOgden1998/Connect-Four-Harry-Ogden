@@ -85,8 +85,12 @@ while not HasWon:
         except ValueError:
             print(f"Please provide an integer value within the range 1 - {NumCols}")
         else:
-            if 1 <= InputCol <= NumCols:
-                break
+            if 1 <= InputCol <= NumCols: # Check column value is valid
+                # Check space within column
+                if Grid[0][InputCol - 1] != 0:
+                    print("No space in selected column, please try again...")
+                else:
+                    break
             else:
                 print(f"Please provide an integer value within the range 1 - {NumCols}")
     
