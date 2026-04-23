@@ -92,7 +92,7 @@ while not HasWon:
     # Receive input from current player
     while True:
         try:
-            InputCol = int(input(f"P{"1" if PlayerOneTurn else "2"}, Which column would you like to place your token? "))
+            InputCol = int(input(f"{"Red" if PlayerOneTurn else "Yellow"} Player, Which column would you like to place your token? "))
         except ValueError:
             print(f"Please provide an integer value within the range 1 - {NumCols}")
         else:
@@ -121,7 +121,7 @@ while not HasWon:
     HorizontalCount += GetAdjacentValuesInDirection(Grid, TokenPos, (0, -1)) # Left
 
     if HorizontalCount == WinTarget:
-        print(f"Player {"One" if PlayerOneTurn else "Two"} has won! ")
+        print(f"{"Red" if PlayerOneTurn else "Yellow"} has won! ")
         HasWon = True
         continue
 
@@ -131,7 +131,7 @@ while not HasWon:
     VerticalCount += GetAdjacentValuesInDirection(Grid, TokenPos, (-1, 0))  # Down
 
     if VerticalCount == WinTarget:
-        print(f"Player {"One" if PlayerOneTurn else "Two"} has won! ")
+        print(f"{"Red" if PlayerOneTurn else "Yellow"} has won! ")
         HasWon = True
         continue
 
@@ -141,7 +141,7 @@ while not HasWon:
     RightDiagCount += GetAdjacentValuesInDirection(Grid, TokenPos, (-1, -1))# Down Left
 
     if RightDiagCount == WinTarget:
-        print(f"Player {"One" if PlayerOneTurn else "Two"} has won! ")
+        print(f"{"Red" if PlayerOneTurn else "Yellow"} has won! ")
         HasWon = True
         continue
 
@@ -151,7 +151,7 @@ while not HasWon:
     LeftDiagCount += GetAdjacentValuesInDirection(Grid, TokenPos, (-1, 1)) # Down Right
 
     if LeftDiagCount == WinTarget:
-        print(f"Player {"One" if PlayerOneTurn else "Two"} has won! ")
+        print(f"{"Red" if PlayerOneTurn else "Yellow"} has won! ")
         HasWon = True
         continue
 
