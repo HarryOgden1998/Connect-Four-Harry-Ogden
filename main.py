@@ -1,5 +1,7 @@
 import sys
 
+#-------------------------------------------------------------------------------------
+
 def DisplayHelp():
     print("Please provide the following 3 integer arguments:")
     print("     1. Number of Rows")
@@ -7,9 +9,25 @@ def DisplayHelp():
     print("     3. Winning Token Target")
     print('e.g. "python', sys.argv[0], '5 5 4"')
 
-def GetAdjacentValuesInDirection(Grid, StartPos, Dir):
-    AdjCount = 0
-    PrevPos = StartPos
+#-------------------------------------------------------------------------------------
+
+def DisplayGrid(Grid):
+    for Row in Grid:
+        print(Row)
+
+#-------------------------------------------------------------------------------------
+
+def GetAdjacentValuesInDirection(Grid, Pos, Dir):
+    if(len(Pos) != 2):
+        print("warning: Position should be length of 2")
+        return 0
+
+    if(len(Dir) != 2):
+        print("Warning: Direction should be length of 2")
+        return 0
+
+    Count = 0
+    PrevPos = Pos
     while True:
         NextPos = (PrevPos[0] + Dir[0], PrevPos[1] + Dir[1])
         if not (0 <= NextPos[0] < NumRows) or not (0 <= NextPos[0] < NumCols):
@@ -19,13 +37,16 @@ def GetAdjacentValuesInDirection(Grid, StartPos, Dir):
         NextVal = Grid[NextPos[0]][NextPos[1]]
 
         if PrevVal == NextVal:
-            AdjCount += 1
+            Count += 1
             PrevPos = NextPos
         else:
             break
     
-    return AdjCount
+    return Count
 
+# Start Application-----------------------------------------------------------------
+
+# Check for valid arguments
 if len(sys.argv) != 4:
     print("Error: Incorrect number of arguments!")
     DisplayHelp()
@@ -50,12 +71,12 @@ if NumRows <= 0 or NumCols <= 0 or WinTarget <= 0:
 
 # Initialize game grid
 Grid = [[0 for i in range(NumCols)] for j in range(NumRows)]
-for Row in Grid:
-    print(Row)
+DisplayGrid(Grid)
 
+# Begin game
 PlayerOneTurn = True
-IsRunning = True
-while IsRunning:
+HasWon = False
+while not HasWon:
     
     # Receive input from current player
     while True:
@@ -70,52 +91,54 @@ while IsRunning:
                 print(f"Please provide an integer value within the range 1 - {NumCols}")
     
     # Place token at specified column
-    PlacedPos = (0, 0)
+    TokenPos = (0, 0)
     for x in reversed(range(NumRows)):
         if Grid[x][InputCol - 1] == 0:
             Grid[x][InputCol - 1] = 1 if PlayerOneTurn else 2
-            PlacedPos = (x, InputCol - 1)
+            TokenPos = (x, InputCol - 1)
             break
 
-    # Display current game grid
-    for Row in Grid:
-        print(Row) 
+    DisplayGrid(Grid)
 
     # Check horizontal direction
     HorizontalCount = 1
-    HorizontalCount += GetAdjacentValuesInDirection(Grid, PlacedPos, (0, 1))
-    HorizontalCount += GetAdjacentValuesInDirection(Grid, PlacedPos, (0, -1))
+    HorizontalCount += GetAdjacentValuesInDirection(Grid, TokenPos, (0, 1))  # Right
+    HorizontalCount += GetAdjacentValuesInDirection(Grid, TokenPos, (0, -1)) # Left
 
     if HorizontalCount == WinTarget:
-        print(f"Player{"One" if PlayerOneTurn else "Two"}, has won! ")
-        exit()
+        print(f"Player {"One" if PlayerOneTurn else "Two"} has won! ")
+        HasWon = True
+        continue
 
     # Check vertical direction
     VerticalCount = 1
-    VerticalCount += GetAdjacentValuesInDirection(Grid, PlacedPos, (1, 0))
-    VerticalCount += GetAdjacentValuesInDirection(Grid, PlacedPos, (-1, 0))
+    VerticalCount += GetAdjacentValuesInDirection(Grid, TokenPos, (1, 0))   # Up
+    VerticalCount += GetAdjacentValuesInDirection(Grid, TokenPos, (-1, 0))  # Down
 
     if VerticalCount == WinTarget:
-        print(f"Player{"One" if PlayerOneTurn else "Two"}, has won! ")
-        exit()
+        print(f"Player {"One" if PlayerOneTurn else "Two"} has won! ")
+        HasWon = True
+        continue
 
     # Check right diagonal direction
     RightDiagCount = 1
-    RightDiagCount += GetAdjacentValuesInDirection(Grid, PlacedPos, (1, 1))
-    RightDiagCount += GetAdjacentValuesInDirection(Grid, PlacedPos, (-1, -1))
+    RightDiagCount += GetAdjacentValuesInDirection(Grid, TokenPos, (1, 1))  # Up Right
+    RightDiagCount += GetAdjacentValuesInDirection(Grid, TokenPos, (-1, -1))# Down Left
 
     if RightDiagCount == WinTarget:
-        print(f"Player{"One" if PlayerOneTurn else "Two"}, has won! ")
-        exit()
+        print(f"Player {"One" if PlayerOneTurn else "Two"} has won! ")
+        HasWon = True
+        continue
 
     # Check Left diagonal direction
     LeftDiagCount = 1
-    LeftDiagCount += GetAdjacentValuesInDirection(Grid, PlacedPos, (1, -1))
-    LeftDiagCount += GetAdjacentValuesInDirection(Grid, PlacedPos, (-1, 1))
+    LeftDiagCount += GetAdjacentValuesInDirection(Grid, TokenPos, (1, -1)) # Up Left
+    LeftDiagCount += GetAdjacentValuesInDirection(Grid, TokenPos, (-1, 1)) # Down Right
 
     if LeftDiagCount == WinTarget:
-        print(f"Player{"One" if PlayerOneTurn else "Two"}, has won! ")
-        exit()
+        print(f"Player {"One" if PlayerOneTurn else "Two"} has won! ")
+        HasWon = True
+        continue
 
     # Switch player turns
     PlayerOneTurn = not PlayerOneTurn
