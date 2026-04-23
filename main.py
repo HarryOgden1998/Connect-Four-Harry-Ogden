@@ -30,7 +30,7 @@ def GetAdjacentValuesInDirection(Grid, Pos, Dir):
     PrevPos = Pos
     while True:
         NextPos = (PrevPos[0] + Dir[0], PrevPos[1] + Dir[1])
-        if not (0 <= NextPos[0] < NumRows) or not (0 <= NextPos[0] < NumCols):
+        if not (0 <= NextPos[0] < NumRows) or not (0 <= NextPos[1] < NumCols):
             break
 
         PrevVal = Grid[PrevPos[0]][PrevPos[1]]
