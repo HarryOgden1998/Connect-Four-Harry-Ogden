@@ -13,8 +13,8 @@ if len(sys.argv) != 4:
     exit()
 
 try:
-    GridX = int(sys.argv[1])
-    GridY = int(sys.argv[2])
+    NumRows = int(sys.argv[1])
+    NumCols = int(sys.argv[2])
     WinTarget = int(sys.argv[3])
 except ValueError as e:
     print(e)
@@ -25,13 +25,34 @@ except Exception:
     DisplayHelp()
     exit()
 
-if GridX <= 0 or GridY <= 0 or WinTarget <= 0:
+if NumRows <= 0 or NumCols <= 0 or WinTarget <= 0:
     print("Arguments must be greater than zero!")
     exit()
+
+# Initialize game grid
+Grid = [[0]*NumCols]*NumRows
+PlayerOneTurn = True
 
 IsRunning = True
 while IsRunning:
     
-    input("Press Enter to continue...")
+    # Receive input from current player
+    while True:
+        try:
+            InputCol = int(input(f"P{"1" if PlayerOneTurn else "2"}, Which column would you like to place your token?"))
+        except ValueError:
+            print(f"Please provide an integer value within the range 1 - {NumCols}")
+        else:
+            if 1 <= InputCol <= NumCols:
+                break
+            else:
+                print(f"Please provide an integer value within the range 1 - {NumCols}")
 
+    # Displat current game grid
+    for Row in Grid:
+        print(Row) 
+
+    # Switch player turns
+    PlayerOneTurn = not PlayerOneTurn
+    
     IsRunning = False
